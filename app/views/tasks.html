@@ -1,0 +1,81 @@
+<section class="tasks">
+  <header class="page-header">
+    <h2>Tasks</h2>
+    <p>{{(tasks | statusFilter:'pending').length || 0}} pending · {{(tasks | statusFilter:'done').length || 0}} completed</p>
+  </header>
+
+  <div class="layout-split">
+    <!-- New task form -->
+    <div class="card">
+      <div class="card-header"><h3>New task</h3></div>
+      <form name="taskForm" novalidate ng-submit="addTask(taskForm)" class="form">
+        <label class="field">
+          <span class="field-label">Title</span>
+          <input class="input" type="text" name="title" ng-model="newTask.title" required minlength="3" placeholder="What needs doing?" />
+        </label>
+        <label class="field">
+          <span class="field-label">Description <span class="optional">(optional)</span></span>
+          <input class="input" type="text" name="description" ng-model="newTask.description" placeholder="Add a few details" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Due date</span>
+            <input class="input" type="date" name="due" ng-model="newTask.due" />
+          </label>
+          <label class="field">
+            <span class="field-label">Priority</span>
+            <select class="select" name="priority" ng-model="newTask.priority" required>
+              <option value="low">Low</option>
+              <option value="normal">Normal</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" ng-model="newTask.completed" />
+          Mark as completed
+        </label>
+
+        <div class="errors" role="alert" ng-show="taskForm.$submitted && taskForm.$invalid">
+          <span ng-show="taskForm.title.$error.required">Title is required.</span>
+          <span ng-show="taskForm.title.$error.minlength">Title should be at least 3 characters.</span>
+          <span ng-show="taskForm.priority.$error.required">Priority is required.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add task
+        </button>
+      </form>
+    </div>
+
+    <!-- Task list -->
+    <div>
+      <div class="toolbar">
+        <div class="segmented" role="group" aria-label="Filter by status">
+          <button type="button" ng-class="{active: statusFilter === ''}" ng-click="statusFilter = ''" aria-pressed="{{statusFilter === ''}}">All</button>
+          <button type="button" ng-class="{active: statusFilter === 'pending'}" ng-click="statusFilter = 'pending'" aria-pressed="{{statusFilter === 'pending'}}">Pending</button>
+          <button type="button" ng-class="{active: statusFilter === 'done'}" ng-click="statusFilter = 'done'" aria-pressed="{{statusFilter === 'done'}}">Done</button>
+        </div>
+        <label class="search">
+          <span class="sr-only">Search tasks</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input class="input" type="search" ng-model="search" placeholder="Search tasks"/>
+        </label>
+        <button type="button" class="btn" ng-click="clearCompleted()">Clear completed</button>
+      </div>
+
+      <div class="list">
+        <div class="view-animate-repeat"
+             ng-repeat="task in filteredTasks = (tasks | statusFilter: statusFilter | filter:{ title: search })">
+          <task-card task="task"
+                     on-toggle="toggle(task)"
+                     on-remove="remove(task)"></task-card>
+        </div>
+        <div class="empty" ng-if="tasks && !filteredTasks.length">
+          No tasks match your filters.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,70 @@
+<section class="dashboard">
+  <header class="page-header">
+    <h2>Dashboard</h2>
+    <p>An overview of your tasks and spending.</p>
+  </header>
+
+  <div class="stats">
+    <div class="card stat">
+      <div class="stat-icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>
+      </div>
+      <div>
+        <p class="stat-label">Total tasks</p>
+        <p class="stat-value">{{taskStats.total}}</p>
+      </div>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon success" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+      </div>
+      <div>
+        <p class="stat-label">Completed</p>
+        <p class="stat-value">{{taskStats.done}}</p>
+      </div>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon warning" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </div>
+      <div>
+        <p class="stat-label">Pending</p>
+        <p class="stat-value">{{taskStats.pending}}</p>
+      </div>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon danger" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+      </div>
+      <div>
+        <p class="stat-label">Total spend</p>
+        <p class="stat-value">{{totalSpend | currencyFormat}}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout-split">
+    <div class="card">
+      <div class="card-header">
+        <h3>Task progress</h3>
+        <a href="#!/tasks">View tasks</a>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Tasks completed"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{completionPct()}}">
+        <div class="progress-fill" ng-style="{width: completionPct() + '%'}"></div>
+      </div>
+      <div class="progress-meta">
+        <span>{{taskStats.done}} of {{taskStats.total}} done</span>
+        <strong>{{completionPct()}}%</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Spend by category</h3>
+        <a href="#!/expenses">View expenses</a>
+      </div>
+      <expense-chart data="byCategory"></expense-chart>
+    </div>
+  </div>
+</section>
